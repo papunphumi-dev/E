@@ -1,7 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
 env:
-  EF_VERSION: "20.15.5
+  EF_VERSION: "20.15.5"
 jobs:
   build:
     runs-on: ubuntu-latest
