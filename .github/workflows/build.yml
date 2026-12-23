@@ -1,0 +1,27 @@
+name: build
+on: [push, workflow_dispatch]
+env:
+  EF_VERSION: "20.15.5
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: unzip -o NovaGlow-addon-source.zip
+      - name: Get Epic Fight
+        working-directory: novaglow
+        run: |
+          API='https://api.modrinth.com/v2/project/epic-fight/version?loaders=%5B%22forge%22%5D&game_versions=%5B%221.20.1%22%5D'
+          URL=$(curl -fsSL "$API" | jq -er --arg v "$EF_VERSION" '[.[] | select(.version_number | startswith($v + "-"))][0].files | map(select(.primary))[0].url')
+          mkdir -p libs
+          curl -fsSL "$URL" -o libs/epicfight-local.jar
+      - run: bash gradlew build
+        working-directory: novaglow
+      - uses: actions/upload-artifact@v5
+        with:
+          name: novaglow-jar
+          path: novaglow/build/libs/*.jar
