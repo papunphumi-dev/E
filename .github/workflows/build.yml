@@ -12,6 +12,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: unzip -o NovaGlow-addon-source.zip
+      - run: sed -i "s/':epicfight:local'/'blank:epicfight:local'/" novaglow/build.gradle
       - name: Get Epic Fight
         working-directory: novaglow
         run: |
